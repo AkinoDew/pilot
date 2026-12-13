@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head>
+<meta name="description" content="Explore AkinoDew’s interactive research, business cases and data experiments, from the Hexlah atlas to neural attention.">
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>AkinoDew — Fieldnotes on evidence and decisions</title>
+
+<link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+<div class=top id=top>
+<div class=wrap>
+
+<nav><a href="#top" class=logo>Akino<i>Dew</i></a><a href="#work">Selected work</a><a href="#lab">Lab</a>
+<button onclick="choose('AI research')">AI research</button><a href="#library">Index</a><a href="#map">About</a>
+<button aria-label="Toggle reading theme" onclick="document.body.classList.toggle('dark')">◐ Theme</button>
+</nav>
+
+<div class=hero>
+<header><small>●　Fieldnotes　 /　 Decision science</small>
+<h1>What actually<br>moves the<br><i>numbers?</i></h1>
+<p>How can store conversion rise when it falls for every customer group? Would you roll out the new checkout?</p>
+<div class=buttons><a class="btn primary" href="#evidence">Examine the evidence ↓</a><a href="#work">Browse the portfolio ↗</a></div>
+</header>
+
+<div class=figure>
+<div class=row><span class=mono>01　/　The composition effect</span>
+<button class=mono onclick="mix.value=70;update()">↺ Reset</button></div>
+<svg id=field viewBox="0 0 550 335" role=img aria-label="Purchases among 1,000 visits, grouped by visitor type"></svg>
+
+<div class=legend><span><b>●</b> Returning buyer</span><span><i>●</i> New buyer</span><span>○ No purchase</span></div>
+
+<div style="border-top:1px solid #ffffff30;margin-top:18px;padding-top:14px">
+<label for=mix>Returning visitors after the change <output id=share></output></label><input id=mix type=range min=0 max=100 step=10 value=70>
+<div class=legend><span>All new</span><span>Change the mix ↑</span><span>All returning</span></div></div></div></div>
+
+<div class="row strip"><span class=mono>Interactive study　 /　 Synthetic data</span><span id=verdict aria-live=polite></span><a href="#evidence">See the counts ↓</a></div></div></div>
+
+<main class=wrap>
+
+<section class=chapter id=work>
+<div class=row><small>01　/　Selected work</small><a href="#library">Full index ↗</a></div>
+<h2>Three ways to question a result.</h2>
+<div class=covers id=covers></div>
+</section>
+
+<section class=chapter id=evidence><small>02　/　Methods note　 •　 Simpson’s paradox</small>
+<h2>Who came through the door?</h2>
+<div class=cols>
+<div>
+<p>Imagine 1,000 visits in each period. New visitors convert at 10% before the redesign and 8% after. Returning visitors fall from 30% to 28%. Each group loses two percentage points.</p>
+<table><thead><tr><th>Purchases / visits</th><th>Before</th><th>After</th></tr></thead><tbody id=counts></tbody></table>
+<p class=note>Illustrative counts. Both periods have the same number of visits.</p>
+<label>Returning share after redesign <input id=mix2 type=range min=0 max=100 step=10 value=70></label>
+<button class=btn onclick="downloadData()">Export counts ↓ CSV</button></div>
+
+<div>
+<h3 id=headline></h3>
+<p class=formula id=decomp></p>
+<p id=explain></p>
+<details open><summary>Can we credit the checkout?</summary>
+<p>No. This calculation separates changes in rates from changes in visitor mix. Neither tells us what the same visitors would have done with the old checkout.</p>
+<p>For a causal test, randomly assign eligible users to checkout versions before exposure. Keep each user in one group and compare purchases per assigned user over a fixed window. Define returning status before assignment. Conditioning on later return visits could hide an effect of the redesign itself.</p></details>
+<div class=buttons>
+<button class=btn onclick="showItem(2)">Related case · MyRasa ↗</button><a href="#top">Back to figure ↑</a></div></div></div>
+</section>
+
+<section class=lab id=lab>
+<div><small>03 / Pricing laboratory</small>
+<h2>When does a higher price cost you profit?</h2>
+<p>A café sells 200 cups a day at RM 10. Raise the price and some customers walk away. Where does profitability peak?</p>
+<label>Price per cup · <span id=pval></span><input id=price type=range min=5 max=18 step=.5 value=10></label><br>
+<label>Demand sensitivity · <span id=sval></span><input id=sens type=range min=5 max=22 value=12></label>
+<button class=btn onclick="price.value=10;sens.value=12;calc()">↺ Reset</button></div>
+<div><small>Estimated monthly profit</small><br><strong id=profit></strong><svg id=plot viewBox="0 0 400 160"></svg>
+<div id=best></div>
+<p id="slope"></p>
+<p style="font-size:12px">Illustrative linear demand model · 30 days, RM 4 per cup in variable costs and RM 15,000 in monthly fixed costs.</p></div>
+</section>
+
+
+<section class=chapter id=library><small>04　/　Browse by discipline</small>
+<div class=row>
+<h2>Research & project index</h2><input id=query class=search type=search placeholder="Search the index　 ⌘ / Ctrl K" aria-label="Search index"></div>
+<div id=tabs></div>
+<div id=rows></div>
+</section>
+
+<section class="chapter cols" id=map>
+<div><small>05　/　About AkinoDew</small>
+<h2>Some questions end up in code.</h2>
+<p>I use maps, simulations and AI experiments to explore how decisions change outcomes. Each study starts with a question, shows how to test it and examines what could change the answer.</p>
+<p>Select a topic in the map to follow a line of inquiry.</p><a class=btn href="#work">Explore selected work ↑</a></div><svg id=atom viewBox="0 0 480 420"></svg>
+</section>
+
+<footer class=row><span class=logo>AkinoDew</span><span class=mono>Independent portfolio　 /　 Pilot edition</span><a href="#top">Back to top ↑</a></footer>
+</main>
+
+<dialog id=modal>
+<nav><small id=kind></small>
+<button class=btn onclick="modal.close()">Close ×</button>
+</nav>
+<div id=copy></div>
+</dialog>
+
+<dialog id="film" aria-label="Hexlah trailer">
+<div class="row"><b>Hexlah · Malaysia in 84 seconds</b>
+<button class="btn" onclick="by('film').close()">Close ×</button></div><video controls playsinline preload="none" id="movie" src="https://dewpoint-analytics.github.io/hexlah/media/hexlah-trailer.mp4"></video>
+<div class="row"><a target="_blank" rel="noopener" href="https://dewpoint-analytics.github.io/hexlah/">Open atlas ↗</a><a target="_blank" rel="noopener" href="https://dewpoint-analytics.github.io/hexlah/media/hexlah-trailer.mp4">Open video separately ↗</a></div>
+</dialog>
+
+<script src="./script.js" defer></script>
+</body>
+</html>
